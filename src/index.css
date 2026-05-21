@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+/* ── Cyberpunk Neon Theme ── */
+:root {
+  --neon-blue: #00d4ff;
+  --neon-purple: #a855f7;
+  --neon-pink: #ff2d95;
+  --dark-bg: #0a0a0f;
+  --dark-card: rgba(255, 255, 255, 0.04);
+  --glow-blue: 0 0 20px rgba(0, 212, 255, 0.3), 0 0 40px rgba(0, 212, 255, 0.1);
+  --glow-purple: 0 0 20px rgba(168, 85, 247, 0.3), 0 0 40px rgba(168, 85, 247, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--dark-bg);
+  color: #e0e0e0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Font override for gaming titles ── */
+.font-gaming {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* ── Glassmorphism Card ── */
+.glass-card {
+  background: var(--dark-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 212, 255, 0.2);
+  box-shadow: var(--glow-blue);
+}
+
+/* ── Avatar Glow ── */
+.avatar-glow {
+  position: relative;
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.15);
+  animation: avatarPulse 3s ease-in-out infinite;
+}
+
+.avatar-glow::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, #00d4ff, #a855f7, #ff2d95, #00d4ff) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spinBorder 4s linear infinite;
+}
+
+@keyframes avatarPulse {
+  0%, 100% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.15); }
+  50% { box-shadow: 0 0 50px rgba(0, 212, 255, 0.35), 0 0 80px rgba(168, 85, 247, 0.15); }
+}
+
+@keyframes spinBorder {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Neon Button ── */
+.neon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: var(--dark-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #c8c8d0;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+}
+
+.neon-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.neon-btn .btn-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+.neon-btn .btn-label {
+  flex: 1;
+  text-align: center;
+}
+
+.neon-btn .btn-arrow {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.35s ease;
+}
+
+/* TikTok — Blue */
+.neon-btn.tiktok:hover {
+  border-color: rgba(0, 212, 255, 0.5);
+  background: rgba(0, 212, 255, 0.08);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.2), 0 0 50px rgba(0, 212, 255, 0.05);
+  color: #00d4ff;
+  transform: translateY(-2px) scale(1.01);
+}
+
+/* Telegram — Purple */
+.neon-btn.telegram:hover {
+  border-color: rgba(168, 85, 247, 0.5);
+  background: rgba(168, 85, 247, 0.08);
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.2), 0 0 50px rgba(168, 85, 247, 0.05);
+  color: #a855f7;
+  transform: translateY(-2px) scale(1.01);
+}
+
+/* Discord — Blue-purple mix */
+.neon-btn.discord:hover {
+  border-color: rgba(88, 101, 242, 0.5);
+  background: rgba(88, 101, 242, 0.08);
+  box-shadow: 0 0 25px rgba(88, 101, 242, 0.2), 0 0 50px rgba(88, 101, 242, 0.05);
+  color: #8b9cf7;
+  transform: translateY(-2px) scale(1.01);
+}
+
+/* WhatsApp — Green with cyber twist */
+.neon-btn.whatsapp:hover {
+  border-color: rgba(0, 230, 118, 0.5);
+  background: rgba(0, 230, 118, 0.08);
+  box-shadow: 0 0 25px rgba(0, 230, 118, 0.2), 0 0 50px rgba(0, 230, 118, 0.05);
+  color: #00e676;
+  transform: translateY(-2px) scale(1.01);
+}
+
+.neon-btn:hover .btn-icon {
+  transform: scale(1.1);
+}
+
+.neon-btn:hover .btn-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Scanline effect ── */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+}
+
+/* ── Neon text glow ── */
+.text-neon-blue {
+  color: var(--neon-blue);
+  text-shadow: 0 0 7px rgba(0, 212, 255, 0.6), 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.text-neon-purple {
+  color: var(--neon-purple);
+  text-shadow: 0 0 7px rgba(168, 85, 247, 0.6), 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+/* ── Gradient text ── */
+.text-gradient {
+  background: linear-gradient(135deg, #00d4ff 0%, #a855f7 50%, #ff2d95 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Status dot ── */
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00e676;
+  box-shadow: 0 0 10px rgba(0, 230, 118, 0.6);
+  animation: statusPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 10px rgba(0, 230, 118, 0.6); }
+  50% { opacity: 0.5; box-shadow: 0 0 5px rgba(0, 230, 118, 0.2); }
+}
+
+/* ── Particle canvas ── */
+#particles-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Content layer ── */
+.content-layer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
